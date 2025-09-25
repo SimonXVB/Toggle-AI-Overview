@@ -1,0 +1,22 @@
+{
+  "manifest_version": 2,
+  "name": "Toggle AI Overview",
+  "version": "1.0",
+  "description": "Allows you to toggle Google's AI Overview",
+  "icons": {
+    "48": "icons/toggle48.png"
+  },
+  "browser_action": {
+    "default_icon": "icons/toggle48.png",
+    "default_title": "Toggle AI Overview",
+    "default_popup": "popup/popup.html"
+  },
+  "permissions": ["activeTab", "storage"],
+  "content_scripts": [
+    {
+      "matches": ["*://www.google.com/*"],
+      "js": ["toggleAI.js"],
+      "css" : ["hidden.css"]
+    }
+  ]
+}
